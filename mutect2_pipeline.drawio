@@ -1,0 +1,382 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1" pages="2">
+  <diagram name="GDC Mutect2 Somatic Pipeline" id="mutect2-pipeline">
+    <mxGraphModel dx="1018" dy="729" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=20;fontColor=#1a1a2e;" value="&lt;b&gt;GDC Mutect2 Somatic Variant Calling Pipeline&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="500" x="400" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="input_header" parent="1" style="text;align=center;verticalAlign=middle;fontSize=14;fontColor=#e94560;fontStyle=1;horizontal=1;" value="Input Files" vertex="1">
+          <mxGeometry height="30" width="180" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tumor_bam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shadow=1;fontSize=12;" value="Tumor BAM&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;hcc1143_T_slice.bam&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="normal_bam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shadow=1;fontSize=12;" value="Normal BAM&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;hcc1143_N_slice.bam&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="reference" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;shadow=1;fontSize=12;" value="&amp;nbsp;Reference Genome&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;GRCh38.d1.vd1.fa&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="gnomad" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;shadow=1;fontSize=12;" value="Germline Resource&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;af-only-gnomad.hg38.vcf.gz&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="exac" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;shadow=1;fontSize=12;" value="Common Variants&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;small_exac_common_3.hg38.vcf.gz&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="bwa_img" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;shadow=1;fontSize=12;" value="BWA-MEM Image&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;GRCh38.d1.vd1.fa.img&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="step1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 1&lt;/b&gt;&lt;br&gt;Create Panel of Normals&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Mutect2 (tumor-only) → GenomicsDBImport → CreateSomaticPanelOfNormals&lt;/font&gt;" tooltip="Click to open Step 1 tutorial: Build Panel of Normals" href="02_create_custom_pon_draft_pass.md" vertex="1">
+          <mxGeometry height="70" width="300" x="350" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pon_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="custom_tutorial_pon.vcf.gz" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nbam_step1" edge="1" parent="1" source="normal_bam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;flowAnimation=1;" target="step1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nbam_step1_label" connectable="0" parent="e_nbam_step1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#6c8ebf;rounded=1;" value="①" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step1_out" edge="1" parent="1" source="step1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;flowAnimation=1;" target="pon_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step1_out_label" connectable="0" parent="e_step1_out" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#d6b656;rounded=1;" value="②" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 2&lt;/b&gt;&lt;br&gt;Calculate Contamination&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;GetPileupSummaries → CalculateContamination&lt;/font&gt;" tooltip="Click to open Step 2 tutorial: Estimate Contamination" href="03_calculate_contamination_gdc_draft_pass.md" vertex="1">
+          <mxGeometry height="70" width="300" x="350" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="contam_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="contamination.table" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="seg_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="tumor_segments.table" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tbam_step2" edge="1" parent="1" source="tumor_bam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;flowAnimation=1;" target="step2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tbam_step2_label" connectable="0" parent="e_tbam_step2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#6c8ebf;rounded=1;" value="③" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step2_contam" edge="1" parent="1" source="step2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;flowAnimation=1;" target="contam_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step2_contam_label" connectable="0" parent="e_step2_contam" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#d6b656;rounded=1;" value="④" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step2_seg" edge="1" parent="1" source="step2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;flowAnimation=1;" target="seg_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step2_seg_label" connectable="0" parent="e_step2_seg" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#d6b656;rounded=1;" value="⑤" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 3&lt;/b&gt;&lt;br&gt;Mutect2 Somatic Calling&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Tumor-Normal paired mode&lt;/font&gt;" tooltip="Click to open Step 3 tutorial: Somatic Variant Calling" href="04_mutect2_calling_pass.md" vertex="1">
+          <mxGeometry height="70" width="300" x="350" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="unfiltered_vcf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1" value="mutect2_unfiltered.vcf.gz" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="f1r2_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="f1r2.tar.gz" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="reassembly_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="mutect2_reassembly.bam" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pon_step3" edge="1" parent="1" source="pon_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;dashed=1;fontStyle=1;labelBackgroundColor=none;flowAnimation=1;" target="step3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="150" />
+              <mxPoint x="1000" y="340" />
+              <mxPoint x="500" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pon_step3_label" connectable="0" parent="e_pon_step3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#d6b656;rounded=1;" value="⑥" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint x="-33" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step3_vcf" edge="1" parent="1" source="step3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;flowAnimation=1;" target="unfiltered_vcf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step3_vcf_label" connectable="0" parent="e_step3_vcf" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#82b366;rounded=1;" value="⑦" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step3_f1r2" edge="1" parent="1" source="step3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;flowAnimation=1;" target="f1r2_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step3_f1r2_label" connectable="0" parent="e_step3_f1r2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#82b366;rounded=1;" value="⑧" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step3_bam" edge="1" parent="1" source="step3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;flowAnimation=1;" target="reassembly_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step3_bam_label" connectable="0" parent="e_step3_bam" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#82b366;rounded=1;" value="⑨" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step4a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 4a&lt;/b&gt;&lt;br&gt;LearnReadOrientationModel&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Model strand bias artifacts&lt;/font&gt;" tooltip="Click to open Step 4 tutorial: Filter Mutect Calls" href="05_filter_mutect2_draft_pass.md" vertex="1">
+          <mxGeometry height="60" width="300" x="350" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="orient_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="read-orientation-model.tar.gz" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f1r2_step4a" edge="1" parent="1" source="f1r2_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;dashed=1;flowAnimation=1;" target="step4a" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="405" />
+              <mxPoint x="1020" y="490" />
+              <mxPoint x="500" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_f1r2_step4a_label" connectable="0" parent="e_f1r2_step4a" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#82b366;rounded=1;" value="⑩" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step4a_out" edge="1" parent="1" source="step4a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;flowAnimation=1;" target="orient_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step4a_out_label" connectable="0" parent="e_step4a_out" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#b85450;rounded=1;" value="⑪" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step4b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 4b&lt;/b&gt;&lt;br&gt;FilterMutectCalls&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Apply contamination, orientation &amp;amp; statistical models&lt;/font&gt;" tooltip="Click to open Step 4 tutorial: Filter Mutect Calls" href="05_filter_mutect2_draft_pass.md" vertex="1">
+          <mxGeometry height="70" width="300" x="350" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="filtered_vcf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="mutect2_filtered.vcf.gz" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="stats_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=0;fontSize=12;fontColor=#333333;dashed=1;fontStyle=1;labelBackgroundColor=none;" value="filtering.stats" vertex="1">
+          <mxGeometry height="50" width="230" x="750" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="e_unfiltered_step4b" edge="1" parent="1" source="unfiltered_vcf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;dashed=1;flowAnimation=1;" target="step4b" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="370" />
+              <mxPoint x="1080" y="590" />
+              <mxPoint x="500" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_unfiltered_step4b_label" connectable="0" parent="e_unfiltered_step4b" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#82b366;rounded=1;" value="⑫" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_contam_step4b" edge="1" parent="1" source="contam_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;dashed=1;fontStyle=1;labelBackgroundColor=none;flowAnimation=1;" target="step4b" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="245" />
+              <mxPoint x="1060" y="610" />
+              <mxPoint x="500" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_contam_step4b_label" connectable="0" parent="e_contam_step4b" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#d6b656;rounded=1;" value="⑬" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_orient_step4b" edge="1" parent="1" source="orient_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;dashed=1;flowAnimation=1;" target="step4b" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="535" />
+              <mxPoint x="1040" y="600" />
+              <mxPoint x="500" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_orient_step4b_label" connectable="0" parent="e_orient_step4b" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#b85450;rounded=1;" value="⑭" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step4b_vcf" edge="1" parent="1" source="step4b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;flowAnimation=1;" target="filtered_vcf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step4b_vcf_label" connectable="0" parent="e_step4b_vcf" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#b85450;rounded=1;" value="⑮" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_step4b_stats" edge="1" parent="1" source="step4b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;flowAnimation=1;" target="stats_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step4b_stats_label" connectable="0" parent="e_step4b_stats" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#b85450;rounded=1;" value="⑯" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#001DBC;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 5&lt;/b&gt;&lt;br&gt;FilterAlignmentArtifacts&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Re-align reads with BWA-MEM to catch mapping errors&lt;/font&gt;" tooltip="Click to open Step 5 tutorial: Filter Alignment Artifacts" href="06_filter_alignment_artifacts_draft_pass.md" vertex="1">
+          <mxGeometry height="70" width="300" x="350" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="e_filtered_step5" edge="1" parent="1" source="filtered_vcf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;dashed=1;flowAnimation=1;" target="step5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="640" />
+              <mxPoint x="1100" y="730" />
+              <mxPoint x="500" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_filtered_step5_label" connectable="0" parent="e_filtered_step5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#b85450;rounded=1;" value="⑰" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reassembly_step5" edge="1" parent="1" source="reassembly_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;dashed=1;flowAnimation=1;" target="step5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="440" />
+              <mxPoint x="1120" y="720" />
+              <mxPoint x="500" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reassembly_step5_label" connectable="0" parent="e_reassembly_step5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#82b366;rounded=1;" value="⑱" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="final_vcf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#60be80;strokeColor=#36834a;shadow=1;fontSize=13;fontColor=#ffffff;" value="&lt;b&gt;&amp;nbsp;mutect2_final_filtered.vcf.gz&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Production-ready somatic variant calls&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="250" x="750" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step5_final" edge="1" parent="1" source="step5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#001DBC;strokeWidth=2;flowAnimation=1;" target="final_vcf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step5_final_label" connectable="0" parent="e_step5_final" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#001DBC;rounded=1;" value="⑲" vertex="1">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;shadow=1;fontSize=12;verticalAlign=middle;fontColor=#000000;cursor=pointer;" value="&lt;b&gt;Step 6&lt;/b&gt;&lt;br&gt;Annotate and Interpret&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;SnpEff: functional impact | VCF to MAF conversion&lt;/font&gt;" tooltip="Click to open Step 6 tutorial: Interpret Results and Annotate" href="07_interpreting_results_draft_pass.md" vertex="1">
+          <mxGeometry height="70" width="300" x="350" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="e_final_step6" edge="1" parent="1" source="final_vcf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#36834a;strokeWidth=2;flowAnimation=1;" target="step6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="840" />
+              <mxPoint x="500" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_final_step6_label" connectable="0" parent="e_final_step6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#ffffff;labelBackgroundColor=#36834a;rounded=1;" value="⑳" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="annotated_vcf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;strokeColor=#d79b00;shadow=1;fontSize=13;fontColor=#ffffff;" value="&lt;b&gt;annotated.vcf&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Functionally annotated somatic variants&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="230" x="750" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="maf_out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;strokeColor=#d79b00;shadow=1;fontSize=13;fontColor=#ffffff;" value="&lt;b&gt;somatic.maf&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;MAF format for oncology tools&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="230" x="750" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step6_vcf" edge="1" parent="1" source="step6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d79b00;strokeWidth=2;flowAnimation=1;" target="annotated_vcf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_step6_maf" edge="1" parent="1" source="step6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d79b00;strokeWidth=2;flowAnimation=1;" target="maf_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#cccccc;shadow=0;" value="" vertex="1">
+          <mxGeometry height="210" width="220" x="40" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#333;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="80" x="110" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1t" parent="1" style="text;html=1;fontSize=11;" value="Input BAM files" vertex="1">
+          <mxGeometry height="20" width="150" x="85" y="647" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2t" parent="1" style="text;html=1;fontSize=11;" value="Reference &amp; resource files" vertex="1">
+          <mxGeometry height="20" width="160" x="85" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3t" parent="1" style="text;html=1;fontSize=11;" value="Preprocessing steps" vertex="1">
+          <mxGeometry height="20" width="150" x="85" y="697" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4t" parent="1" style="text;html=1;fontSize=11;" value="Core variant calling" vertex="1">
+          <mxGeometry height="20" width="150" x="85" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5t" parent="1" style="text;html=1;fontSize=11;" value="Statistical filtering" vertex="1">
+          <mxGeometry height="20" width="150" x="85" y="747" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#0050ef;strokeColor=#001DBC;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6t" parent="1" style="text;html=1;fontSize=11;" value="Alignment artifact filtering" vertex="1">
+          <mxGeometry height="20" width="170" x="85" y="772" as="geometry" />
+        </mxCell>
+        <mxCell id="leg7" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#60be80;strokeColor=#36834a;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="55" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="leg7t" parent="1" style="text;html=1;fontSize=11;" value="Final output" vertex="1">
+          <mxGeometry height="20" width="150" x="85" y="797" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="AOP86KZ1Sb9mSxlUHULv" name="Page-2">
+    <mxGraphModel dx="1018" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dnkWGQn0rAzfOKU0wN89-3" edge="1" parent="1" source="dnkWGQn0rAzfOKU0wN89-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="dnkWGQn0rAzfOKU0wN89-2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="80" />
+              <mxPoint x="380" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dnkWGQn0rAzfOKU0wN89-1" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="120" x="150" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dnkWGQn0rAzfOKU0wN89-5" edge="1" parent="1" source="dnkWGQn0rAzfOKU0wN89-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="dnkWGQn0rAzfOKU0wN89-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnkWGQn0rAzfOKU0wN89-6" edge="1" parent="1" source="dnkWGQn0rAzfOKU0wN89-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dnkWGQn0rAzfOKU0wN89-2" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="230" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

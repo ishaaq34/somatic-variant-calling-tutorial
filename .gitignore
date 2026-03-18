@@ -1,0 +1,7 @@
+# macOS metadata shadow files
+._*
+.DS_Store
+
+# Temp
+*~
+*.dtmp
