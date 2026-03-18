@@ -320,4 +320,4 @@ You have now completed the entire GDC Somatic Variant Calling pipeline, from raw
 
 ---
 
-🎉 **Congratulations!** You have successfully taken raw sequencing data through the entire somatic variant calling pipeline and produced annotated, clinically interpretable somatic mutations. These results are now ready for downstream analysis such as mutational signature profiling, pathway enrichment analysis, or clinical reporting.
+ **Congratulations!** You have successfully taken raw sequencing data through the entire somatic variant calling pipeline and produced annotated, clinically interpretable somatic mutations. These results are now ready for downstream analysis such as mutational signature profiling, pathway enrichment analysis, or clinical reporting.
