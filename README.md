@@ -75,4 +75,4 @@ The full interactive pipeline diagram is available in [`mutect2_pipeline.drawio`
 
 ---
 
-*Self-directed project in cancer bioinformatics — somatic variant analysis using the GDC/TCGA standard workflow.*
+
